@@ -276,6 +276,23 @@ executorSecurityContext:
     - /tmp
   emptyDirSizeLimit: ""
 
+## @param executorNodeSelector Node labels for executor pod assignment (overrides runner pod's nodeSelector when set)
+## E.g.:
+## executorNodeSelector:
+##   digital.ai/tenant: release
+##
+executorNodeSelector: { }
+
+## @param executorTolerations Tolerations for executor pod assignment
+## E.g.:
+## executorTolerations:
+##   - key: digital.ai/tenant
+##     operator: Equal
+##     value: release
+##     effect: NoSchedule
+##
+executorTolerations: [ ]
+
 ## @param extraVolumeMounts Optionally specify extra list of additional volumeMounts
 ## Examples:
 ## extraVolumeMounts:
