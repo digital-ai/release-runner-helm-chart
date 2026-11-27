@@ -189,6 +189,14 @@ spec:
               value: "{{ .Values.executorSecurityContext.allowPrivilegeEscalation }}"
             - name: RELEASE_RUNNER_EXECUTOR_SECURITY_CONTEXT_READ_ONLY_ROOT_FILESYSTEM
               value: "{{ .Values.executorSecurityContext.readOnlyRootFilesystem }}"
+            {{- if .Values.executorSecurityContext.emptyDirPaths }}
+            - name: RELEASE_RUNNER_EXECUTOR_SECURITY_CONTEXT_EMPTY_DIR_PATHS
+              value: {{ join "," .Values.executorSecurityContext.emptyDirPaths | quote }}
+            {{- end }}
+            {{- if .Values.executorSecurityContext.emptyDirSizeLimit }}
+            - name: RELEASE_RUNNER_EXECUTOR_SECURITY_CONTEXT_EMPTY_DIR_SIZE_LIMIT
+              value: {{ .Values.executorSecurityContext.emptyDirSizeLimit | quote }}
+            {{- end }}
             {{- end }}
             {{- if .Values.runner.executorLabels }}
             - name: RELEASE_RUNNER_KUBERNETES_EXECUTOR_LABELS
