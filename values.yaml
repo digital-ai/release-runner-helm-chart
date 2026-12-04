@@ -261,6 +261,8 @@ containerSecurityContext:
 ## @param executorSecurityContext.runAsNonRoot Force executor pods to run as non-root user
 ## @param executorSecurityContext.allowPrivilegeEscalation Allow privilege escalation in executor pods
 ## @param executorSecurityContext.readOnlyRootFilesystem Make root filesystem read-only in executor pods
+## @param executorSecurityContext.emptyDirPaths List of writable emptyDir mount paths for executor pods when readOnlyRootFilesystem is true
+## @param executorSecurityContext.emptyDirSizeLimit Optional Kubernetes quantity limit for each executor emptyDir volume (e.g., "512Mi", "1Gi")
 ##
 executorSecurityContext:
   enabled: false
@@ -270,6 +272,26 @@ executorSecurityContext:
   runAsNonRoot: true
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: false
+  emptyDirPaths:
+    - /tmp
+  emptyDirSizeLimit: ""
+
+## @param executorNodeSelector Node labels for executor pod assignment (overrides runner pod's nodeSelector when set)
+## E.g.:
+## executorNodeSelector:
+##   digital.ai/tenant: release
+##
+executorNodeSelector: { }
+
+## @param executorTolerations Tolerations for executor pod assignment
+## E.g.:
+## executorTolerations:
+##   - key: digital.ai/tenant
+##     operator: Equal
+##     value: release
+##     effect: NoSchedule
+##
+executorTolerations: [ ]
 
 ## @param extraVolumeMounts Optionally specify extra list of additional volumeMounts
 ## Examples:

@@ -60,7 +60,7 @@ Create values file with correct release configuration:
 cat <<EOF > ./values-custom-local.yaml
 release:
   url: "http://host.k3d.internal:5516"
-  registrationToken: rpa_64698aea344382bc954cea9158292a7a21c1f427
+  registrationToken: <your-registration-token>
 
 replicaCount: 2
 
@@ -199,6 +199,10 @@ kubectl delete namespace runner
 | `executorSecurityContext.runAsNonRoot` | Force executor pods to run as non-root user | `true`                                                                                                      |
 | `executorSecurityContext.allowPrivilegeEscalation` | Allow privilege escalation in executor pods | `false`                                                                                                      |
 | `executorSecurityContext.readOnlyRootFilesystem` | Make root filesystem read-only in executor pods | `false`                                                                                                      |
+| `executorSecurityContext.emptyDirPaths` | List of writable emptyDir mount paths for executor pods when readOnlyRootFilesystem is true | `["/tmp"]` |
+| `executorSecurityContext.emptyDirSizeLimit` | Optional Kubernetes quantity limit for each executor emptyDir volume (e.g., "512Mi", "1Gi") | `""` |
+| `executorNodeSelector` | Node labels for executor pod assignment (overrides runner pod's nodeSelector when set) | `{}` |
+| `executorTolerations` | Tolerations for executor pod assignment | `[]` |
 | `extraVolumeMounts`                     | Optionally specify extra list of additional volumeMounts                                                                                 | `[]`            |
 | `extraVolumes`                          | Optionally specify extra list of additional volumes .                                                                                    | `[]`            |
 | `hostAliases`                           | Deployment pod host aliases                                                                                                              | `[]`            |
