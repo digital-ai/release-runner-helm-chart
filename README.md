@@ -60,7 +60,7 @@ Create values file with correct release configuration:
 cat <<EOF > ./values-custom-local.yaml
 release:
   url: "http://host.k3d.internal:5516"
-  registrationToken: rpa_64698aea344382bc954cea9158292a7a21c1f427
+  registrationToken: <your-registration-token>
 
 replicaCount: 2
 
